@@ -1,5 +1,14 @@
-// One mom's-first-text one-liner (113 characters, 22 words): a group-chat blood-test leak followed by a delete-key panic. A tiny Node program writes it to /output/entry.txt and prints it.
+// Mom Just Learned to Text: The One-Liner entry.
+// The joke: her very first text leaks Dad's blood test results
+// to the wrong chat, then immediately asks how to delete it.
 import { mkdirSync, writeFileSync } from "node:fs";
-const line: string = "Hi sweetie, it's Mom! Ignore Dad's blood test results, that was for the group chat. Also, how do I delete a text?";
-try { mkdirSync("/output", { recursive: true }); writeFileSync("/output/entry.txt", line); } catch {}
+
+const greeting = "Hi sweetie, it's Mom!";
+const leak = "Ignore Dad's blood test results, that was for the group chat.";
+const panic = "Also, how do I delete a text?";
+if (greeting.length + leak.length + panic.length > 120) throw new Error("over the 120-char limit");
+const line = `${greeting} ${leak} ${panic}`;
+
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", line + "\n");
 console.log(line);
